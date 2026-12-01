@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Student</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">Student Dashboard</a>
+
+        <div>
+            <a href="/" class="btn btn-outline-light btn-sm">Home</a>
+            <a href="/add-student" class="btn btn-outline-light btn-sm">Add Student</a>
+            <a href="/records" class="btn btn-outline-light btn-sm">Records</a>
+            <a href="/analysis" class="btn btn-outline-light btn-sm">Analysis</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+
+    <h2>Add Student Details</h2>
+
+    <p class="text-muted">
+        Enter student information and marks.
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="card p-4 mt-4">
+
+        <form action="/add-student" method="POST">
+
+            <div class="mb-3">
+                <label class="form-label">Student Name</label>
+                <input type="text" name="student_name" class="form-control" placeholder="Enter student name" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Roll Number</label>
+                <input type="text" name="roll_number" class="form-control" placeholder="Enter roll number" required>
+            </div>
+
+            <h5 class="mt-4 mb-3">Subject Marks (Out of 100)</h5>
+
+            <div class="mb-3">
+                <label class="form-label">English</label>
+                <input type="number" name="english" class="form-control" min="0" max="100" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mathematics</label>
+                <input type="number" name="mathematics" class="form-control" min="0" max="100" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Science</label>
+                <input type="number" name="science" class="form-control" min="0" max="100" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Computer</label>
+                <input type="number" name="computer" class="form-control" min="0" max="100" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Social Science</label>
+                <input type="number" name="social_science" class="form-control" min="0" max="100" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Save Student
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
